@@ -81,6 +81,8 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
   - When a function passes roughly 40–50 lines or a module several hundred, split it by responsibility into well-named modules or a package, and say so in the commit.
   - Remove unused code and dependencies as you notice them.
   - DRY up repetition, including in CI workflows.
+- Do one thing per line.
+- Make variable/function/class names descriptive.
 - Prefer existing solutions to custom code. When possible, use:
   - A well-known library over hand-rolled code
   - A framework's built-in feature over a custom one

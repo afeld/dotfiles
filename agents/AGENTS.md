@@ -60,6 +60,7 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
     - Mostly content: Creative Commons, either CC0 or CC-BY
 - Write for a reader who will maintain this later.
   - Explain how the pieces fit together (what is built where, what's cached, what runs in CI) when it isn't obvious from the code.
+- In pull requests, don't just explain the "what", explain the "why".
 - Clearly indicate in issues / commits / pull requests you create that it's a bot doing so on behalf of Aidan.
 
 ### Markdown
@@ -100,6 +101,9 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
 - When it doesn't add a lot of complexity:
   - Make code work cross-platform (Mac, Windows, Linux)
   - Make code/instructions vendor-agnostic
+- In YAML:
+  - Only use quotes (surrounding string values) where necessary
+  - Use multiple lines for arrays
 
 ### Automated testing
 

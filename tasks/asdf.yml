@@ -11,3 +11,17 @@
     - python
     - ruby
     - terraform
+
+- name: Update asdf plugins
+  ansible.builtin.command: asdf plugin update --all
+
+- name: Get all installed asdf plugins
+  ansible.builtin.command: asdf plugin list
+  changed_when: false
+  register: installed_asdf_plugins
+
+- name: Update asdf tool versions
+  ansible.builtin.include_tasks: asdf_version.yml
+  loop: "{{ installed_asdf_plugins.stdout_lines }}"
+  loop_control:
+    loop_var: tool

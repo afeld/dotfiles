@@ -1,0 +1,25 @@
+- name: Update Homebrew
+  ansible.builtin.command: brew update
+
+- name: Install Brewfile dependencies
+  ansible.builtin.command: brew bundle
+  args:
+    chdir: "{{ playbook_dir }}"
+
+# Let Chrome update itself instead of risking a corrupted install.
+- name: Pin Google Chrome
+  ansible.builtin.command: brew pin google-chrome
+
+- name: Upgrade Homebrew packages
+  ansible.builtin.command: brew upgrade --yes --no-quit
+
+- name: Clean up Homebrew
+  ansible.builtin.command: brew cleanup
+
+- name: Check Homebrew vulnerabilities
+  ansible.builtin.command: brew vulns
+
+- name: Get Homebrew prefix
+  ansible.builtin.command: brew --prefix
+  changed_when: false
+  register: homebrew_prefix

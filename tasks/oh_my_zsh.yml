@@ -4,3 +4,7 @@
     RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
   args:
     creates: ~/.oh-my-zsh
+
+# https://github.com/ohmyzsh/ohmyzsh/wiki/FAQ#how-do-i-update-oh-my-zsh
+- name: Update oh-my-zsh
+  ansible.builtin.command: ~/.oh-my-zsh/tools/upgrade.sh

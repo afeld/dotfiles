@@ -1,0 +1,8 @@
+- name: Install latest {{ tool }}
+  ansible.builtin.command: asdf install {{ tool }} latest
+
+- name: Select latest {{ tool }}
+  ansible.builtin.command: asdf set -u {{ tool }} latest
+
+- name: Reshim {{ tool }}
+  ansible.builtin.command: asdf reshim {{ tool }}

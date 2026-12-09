@@ -2,3 +2,9 @@
   ansible.builtin.git:
     repo: https://github.com/afeld/git-plugins.git
     dest: ~/dev/git-plugins
+    update: false
+
+- name: Update git-plugins
+  ansible.builtin.command: git pull
+  args:
+    chdir: ~/dev/git-plugins

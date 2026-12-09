@@ -1,0 +1,23 @@
+- name: Update RubyGems
+  ansible.builtin.command: gem update --system
+
+- name: Update Bundler
+  ansible.builtin.command: gem update bundler
+
+- name: Update npm
+  ansible.builtin.command: npm update -g npm
+
+- name: Update global npm packages
+  ansible.builtin.command: npm update -g
+
+- name: Update pip
+  ansible.builtin.command: pip install -U pip
+
+- name: Update conda
+  ansible.builtin.command: conda self update --yes
+
+- name: Update base conda
+  ansible.builtin.command: conda update -n base -c conda-forge conda --yes
+
+- name: Update Google Cloud CLI
+  ansible.builtin.command: gcloud components update --quiet

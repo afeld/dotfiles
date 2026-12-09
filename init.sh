@@ -21,8 +21,7 @@ else
   echo "...brew installed"
 fi
 
-# ignore failure (for already-installed applications)
-brew bundle || true
+brew bundle
 # updating Chrome from Homebrew while it also auto-updates can lead to a corrupted install; defer to Chrome for updating itself
 brew pin google-chrome
 

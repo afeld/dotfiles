@@ -19,6 +19,7 @@
     state: directory
     mode: "0755"
   loop:
+    - ~/.antigravity
     - ~/.claude
     - ~/.codex
     - ~/.gemini
@@ -30,12 +31,18 @@
     state: link
     force: true
   loop:
+    # Google Antigravity
+    # https://github.com/GoogleCloudPlatform/google-secops-plugin/blob/main/ANTIGRAVITY_CONFIG_GUIDE.md
+    - ~/.antigravity/AGENTS.md
     # Claude Code
     # https://code.claude.com/docs/en/memory
     - ~/.claude/CLAUDE.md
     # Codex
     # https://learn.chatgpt.com/docs/agent-configuration/agents-md
     - ~/.codex/AGENTS.md
+    # Copilot
+    # https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#_user-instructions
+    - ~/.copilot/copilot-instructions.md
     # Gemini CLI
     # https://geminicli.com/docs/cli/gemini-md/
     - ~/.gemini/GEMINI.md

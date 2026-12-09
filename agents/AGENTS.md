@@ -37,7 +37,7 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
 
 ## Writing (docs, READMEs, comments, messages)
 
-- Plain, direct, and concise.
+- [Plain](https://digital.gov/guides/plain-language), direct, and concise.
   - Prefer short declarative sentences.
   - Put the reason in a clause ("rather than…", "so that…", "since…") instead of a separate paragraph.
   - Skip filler, hype, and recaps of what was just done.

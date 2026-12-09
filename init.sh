@@ -29,6 +29,6 @@ brew pin google-chrome
 uvx \
   --with 'ansible==15.*' \
   --from ansible-core \
-  ansible-playbook -i localhost, install.yml --ask-become-pass
+  ansible-playbook -i localhost, install.yml
 
 echo "DONE"

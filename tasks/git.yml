@@ -4,7 +4,16 @@
     dest: ~/dev/git-plugins
     update: false
 
+- name: Check git-plugins working tree
+  ansible.builtin.command: git status --porcelain
+  args:
+    chdir: ~/dev/git-plugins
+  changed_when: false
+  check_mode: false
+  register: git_plugins_status
+
 - name: Update git-plugins
   ansible.builtin.command: git pull
   args:
     chdir: ~/dev/git-plugins
+  when: not git_plugins_status.stdout

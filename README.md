@@ -16,7 +16,7 @@ Moving towards one-liner setup of a development machine. Written for Mac, but lo
 
 The playbook uses `sudo`'s native prompt for privileged tasks, allowing macOS Touch ID when it is enabled. The first run may require your password before the playbook enables Touch ID for sudo.
 
-To update an existing setup, run `update` from any directory. It pulls this repository and runs the same setup as `./init.sh`. Both commands upgrade all installed Homebrew packages, including those outside the Brewfile, and install and select the latest versions of all installed asdf plugins.
+To update an existing setup, run `update` from any directory. It pulls this repository and runs the same setup as `./init.sh`. Both commands upgrade all installed Homebrew packages, including those outside the Brewfile, and install and select the latest versions of all installed asdf plugins. They skip updating the `git-plugins` checkout when it has uncommitted or untracked changes.
 
 You may need to run `./init.sh` a few times for it to successfully complete.
 

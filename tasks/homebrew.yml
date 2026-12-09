@@ -1,5 +1,7 @@
 - name: Update Homebrew
-  ansible.builtin.command: brew update
+  community.general.homebrew:
+    path: "{{ lookup('env', 'PATH') }}"
+    update_homebrew: true
 
 - name: Install Brewfile dependencies
   ansible.builtin.command: brew bundle
@@ -11,13 +13,24 @@
   ansible.builtin.command: brew pin google-chrome
 
 - name: Upgrade Homebrew packages
-  ansible.builtin.command: brew upgrade --yes --no-quit
+  community.general.homebrew:
+    path: "{{ lookup('env', 'PATH') }}"
+    upgrade_all: true
+    upgrade_options:
+      - "yes"
+      - no-quit
 
 - name: Clean up Homebrew
   ansible.builtin.command: brew cleanup
 
 - name: Check Homebrew vulnerabilities
   ansible.builtin.command: brew vulns
+  changed_when: false
+  register: homebrew_vulnerabilities
+
+- name: Show Homebrew vulnerabilities
+  ansible.builtin.debug:
+    var: homebrew_vulnerabilities.stdout_lines
 
 - name: Get Homebrew prefix
   ansible.builtin.command: brew --prefix

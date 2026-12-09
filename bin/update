@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -x
+set -ex
 
 # update the dotfiles
 # https://stackoverflow.com/a/242550/358804
@@ -21,7 +21,8 @@ asdf plugin update --all
 
 # install and use latest versions
 # https://asdf-vm.com/manage/plugins.html#list-installed
-for tool in $(asdf plugin list); do
+plugins=$(asdf plugin list)
+for tool in $plugins; do
   # https://asdf-vm.com/manage/versions.html#install-latest-stable-version
   asdf install "$tool" latest
   # https://asdf-vm.com/manage/versions.html#set-version

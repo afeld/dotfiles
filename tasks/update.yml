@@ -2,7 +2,11 @@
   ansible.builtin.command: gem update --system
 
 - name: Update Bundler
-  ansible.builtin.command: gem update bundler
+  community.general.gem:
+    name: bundler
+    state: latest
+    user_install: false
+    norc: false
 
 - name: Update npm
   ansible.builtin.command: npm update -g npm
@@ -11,7 +15,12 @@
   ansible.builtin.command: npm update -g
 
 - name: Update pip
-  ansible.builtin.command: pip install -U pip
+  ansible.builtin.pip:
+    name: pip
+    executable: pip
+    state: latest
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
 
 - name: Update conda
   ansible.builtin.command: conda self update --yes

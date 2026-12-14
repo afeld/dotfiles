@@ -29,7 +29,7 @@
 	mw = merge-no-whitespace
 	um = checkout-upstream-primary
 	co = checkout
-	cpr = create-pull-request
+	cpr = !gh pr create --web
 	feature = create-feature-branch
 	s = status
   dw = diff --color-words=\"\\w+\"

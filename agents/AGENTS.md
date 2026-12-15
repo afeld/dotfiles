@@ -89,11 +89,6 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
   - A framework's built-in feature over a custom one
 - Keep what's installed at runtime lean.
   - Move build/test-time-only dependencies into development dependencies so deployed apps don't install them.
-- Type-annotate Python, including tests.
-  - Use Pyright (standard mode) or mypy as the project already does.
-  - Always annotate types that are otherwise unknown (like arguments); don't annotate places where the type can be inferred (variables, return types, etc).
-  - Fix the errors rather than ignoring them.
-  - Add `types-*` stub packages as dev dependencies for libraries that need them, even if no type checker runs in CI, since editors use them.
 - Always set explicit timeouts on HTTP requests.
 - Prefer declarative over imperative.
 - Keep dependency version specifications minimal.
@@ -104,6 +99,15 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
 - In YAML:
   - Only use quotes (surrounding string values) where necessary
   - Use multiple lines for arrays
+
+### Python
+
+- Type-annotate, including tests.
+  - Use Pyright (standard mode) or mypy as the project already does.
+  - Always annotate types that are otherwise unknown (like arguments); don't annotate places where the type can be inferred (variables, return types, etc).
+  - Fix the errors rather than ignoring them.
+  - Add `types-*` stub packages as dev dependencies for libraries that need them, even if no type checker runs in CI, since editors use them.
+- If a function has 3+ lines of code following a docstring, put an empty line after the docstring.
 
 ### Automated testing
 

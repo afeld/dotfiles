@@ -159,3 +159,4 @@ Also incorporate the [tips for my students](https://python-public-policy.afeld.m
   - When the full check is slow, iterate with the targeted check for what you changed (e.g. one file's linter), then run the full suite once for final verification.
 - Prefer a clear simplification, and mention it, rather than preserving complexity out of caution.
   - E.g. dropping a page, a dependency, or a layer of config.
+- Ask before using a model that requires usage credits, including for subagents and workflows, even when project docs advise the strongest model.

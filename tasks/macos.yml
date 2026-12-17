@@ -56,3 +56,23 @@
         owner: root
         group: wheel
         mode: "0644"
+
+# socketfilterfw rather than `defaults`, since macOS 15 stopped reading the firewall settings from com.apple.alf.plist
+# https://developer.apple.com/documentation/macos-release-notes/macos-15-release-notes
+- name: Turn on the firewall
+  become: true
+  block:
+    - name: Read the firewall state
+      ansible.builtin.command: /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate --getstealthmode
+      register: firewall_state
+      changed_when: false
+
+    # only when off, so this doesn't downgrade "block all incoming connections"
+    - name: Turn on the firewall when it's off
+      ansible.builtin.command: /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
+      when: "'(State = 0)' in firewall_state.stdout"
+
+    # doesn't respond to pings or connection attempts on closed ports
+    - name: Turn on stealth mode when it's off
+      ansible.builtin.command: /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on
+      when: "'stealth mode is off' in firewall_state.stdout"

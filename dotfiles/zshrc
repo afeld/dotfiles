@@ -39,6 +39,9 @@ export EDITOR=vim
 export GOPATH=$HOME/dev/go
 # fix deprecation warning
 export JUPYTER_PLATFORM_DIRS=1
+# only install npm package versions published at least this many days ago, since malicious releases are usually caught and pulled within days; set as an environment variable rather than in ~/.npmrc, which `npm login` writes tokens to
+# https://docs.npmjs.com/cli/using-npm/config#min-release-age
+export NPM_CONFIG_MIN_RELEASE_AGE=7
 
 for file in ~/dotfiles/zshrc_includes/*.sh; do
   [[ -r $file ]] && source $file;

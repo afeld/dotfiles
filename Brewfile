@@ -15,7 +15,6 @@ brew "gmp"
 brew "autoconf"
 
 cask "1password"
-cask "bartender"
 #cask "bluesnooze"
 cask "dash"
 cask "docker-desktop"

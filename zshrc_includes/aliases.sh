@@ -9,7 +9,8 @@ alias cc="docker run \
 alias ding="afplay /System/Library/Sounds/Glass.aiff"
 alias dotfiles="code ~/dotfiles"
 alias g=git
-alias ss="python3 -m http.server"
+# http.server listens on all interfaces by default, which would share the current directory with the whole network
+alias ss="python3 -m http.server --bind 127.0.0.1"
 alias t=terraform
 alias venv="python -m venv .venv && source .venv/bin/activate"
 
